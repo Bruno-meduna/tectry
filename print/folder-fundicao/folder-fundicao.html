@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fundição Tecjato — folder comercial</title>
+
+<!--
+  ============================================================================
+  FOLDER COMERCIAL — FUNDIÇÃO TECJATO
+  8 páginas A4 retrato · imprimir frente e verso (4 folhas)
+
+  COMO GERAR O PDF
+    Chrome → Arquivo → Imprimir → Destino "Salvar como PDF"
+    Papel A4 · Margens: Nenhuma · marcar "Gráficos de segundo plano"
+
+  COMO EDITAR
+    1. Os campos destacados em amarelo (classe .falta) são dados que a
+       engenharia/fundição precisa confirmar. Troque o conteúdo da tag
+       <span class="falta">…</span> pelo dado real e remova a classe.
+    2. Para tirar a tarja de rascunho da capa, apague a div .tarja-rascunho
+       na página 1 (está comentada no código).
+    3. Marca (cores, fontes, hachura, corte diagonal) espelha
+       app/globals.css — alterou lá, alterar aqui.
+  ============================================================================
+-->
+
+<style>
+/* ---------------------------------------------------------------- fontes */
+@font-face {
+  font-family: "Lexend";
+  src: url("fontes/lexend-latin.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("fontes/lexend-latin-ext.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fontes/montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("fontes/montserrat-latin-ext.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------- tokens da marca Tecjato */
+:root {
+  --azul-inst: #014076;
+  --azul-inst-700: #012b4f;
+  --azul-digital: #0057ff;
+  --cinza-claro: #f3f5f8;
+  --cinza-borda: #e2e7ee;
+  --texto: #1a2230;
+  --texto-suave: #55617a;
+  --display: "Lexend", ui-sans-serif, system-ui, sans-serif;
+  --sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+body {
+  font-family: var(--sans);
+  color: var(--texto);
+  background: #6b7280;
+  font-size: 10.2pt;
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4 { font-family: var(--display); letter-spacing: -0.015em; line-height: 1.12; }
+
+/* ------------------------------------------------------------- páginas A4 */
+@page { size: A4 portrait; margin: 0; }
+
+.pagina {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  background: #fff;
+  page-break-after: always;
+  break-after: page;
+  margin: 0 auto 8mm;
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+}
+.pagina:last-child { page-break-after: auto; break-after: auto; }
+
+.miolo { padding: 18mm 16mm 20mm; height: 100%; display: flex; flex-direction: column; }
+
+/* rodapé de página */
+.rodape {
+  position: absolute; left: 16mm; right: 16mm; bottom: 9mm;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 7pt; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--texto-suave); border-top: 1px solid var(--cinza-borda); padding-top: 3mm;
+}
+.rodape.claro { color: rgba(255,255,255,.62); border-top-color: rgba(255,255,255,.22); }
+
+/* ------------------------------------------------- assinaturas visuais */
+.hachura {
+  background-image: repeating-linear-gradient(-45deg,
+    rgba(255,255,255,.10) 0, rgba(255,255,255,.10) 1px,
+    transparent 1px, transparent 7px);
+}
+.hachura-escura {
+  background-image: repeating-linear-gradient(-45deg,
+    rgba(1,64,118,.12) 0, rgba(1,64,118,.12) 1px,
+    transparent 1px, transparent 7px);
+}
+.corte-b { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22mm), 0 100%); }
+.corte-t { clip-path: polygon(0 22mm, 100% 0, 100% 100%, 0 100%); }
+
+/* ---------------------------------------------------------- tipos comuns */
+.sobretitulo {
+  font-family: var(--sans); font-weight: 600; font-size: 7.6pt;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--azul-digital);
+  display: flex; align-items: center; gap: 3mm;
+}
+.sobretitulo::after { content: ""; flex: 1; height: 1px; background: var(--cinza-borda); }
+.sobretitulo.claro { color: #7fb2ff; }
+.sobretitulo.claro::after { background: rgba(255,255,255,.25); }
+
+h2.titulo { font-size: 23pt; font-weight: 700; margin: 4mm 0 4mm; max-width: 150mm; }
+h2.titulo.claro { color: #fff; }
+.linha-fina { color: var(--texto-suave); max-width: 155mm; font-size: 10pt; }
+
+p + p { margin-top: 2.6mm; }
+strong { font-weight: 600; color: var(--texto); }
+
+/* campo a preencher ------------------------------------------------------ */
+.falta {
+  background: #fff3bf;
+  border-bottom: 1.4px dashed #c99a06;
+  padding: 0 1.4mm;
+  font-weight: 600;
+  color: #7a5c00;
+}
+.numero .falta, table.ficha .falta { white-space: nowrap; }
+
+/* ============================================================== PÁGINA 1 */
+.capa { background: var(--azul-inst); color: #fff; }
+.capa-topo { position: relative; z-index: 2; padding: 16mm 16mm 0; display: flex; justify-content: space-between; align-items: flex-start; }
+.capa-logo { height: 13mm; }
+.capa-selo { text-align: right; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); line-height: 1.8; }
+.capa-texto { position: relative; z-index: 2; padding: 14mm 16mm 0; }
+.capa-texto h1 { font-size: 40pt; font-weight: 700; line-height: 1.02; margin: 6mm 0 6mm; }
+.capa-texto h1 em { font-style: normal; color: #7fb2ff; }
+.capa-lead { font-size: 11.6pt; color: rgba(255,255,255,.88); max-width: 142mm; line-height: 1.55; }
+.capa-foto { position: absolute; left: 0; right: 0; bottom: 0; height: 128mm; }
+.capa-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.capa-foto .veu { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,64,118,.92) 0%, rgba(1,64,118,.25) 32%, rgba(1,43,79,.55) 100%); }
+.capa-faixa {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  background: var(--azul-digital); color: #fff; padding: 5mm 16mm;
+  display: flex; gap: 10mm; font-size: 8.2pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+}
+.tarja-rascunho {
+  position: absolute; z-index: 5; left: 16mm; bottom: 22mm;
+  background: #ffd43b; color: #4a3800; font-size: 7.4pt; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; padding: 2mm 6mm;
+}
+
+/* ============================================================== blocos */
+.pilares { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 7mm; }
+.pilar { border-top: 2.5px solid var(--azul-digital); padding-top: 3.5mm; }
+.pilar h3 { font-size: 11.4pt; font-weight: 600; margin-bottom: 1.8mm; }
+.pilar p { font-size: 9.2pt; color: var(--texto-suave); }
+
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: auto; }
+.numero { background: var(--cinza-claro); border-left: 2.5px solid var(--azul-inst); padding: 4mm; }
+.numero .v { font-family: var(--display); font-size: 15pt; font-weight: 700; color: var(--azul-inst); line-height: 1.1; }
+.numero .r { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-suave); margin-top: 1.5mm; }
+
+.citacao {
+  background: var(--azul-inst); color: #fff; padding: 7mm 8mm; margin-top: 7mm;
+  position: relative; overflow: hidden;
+}
+.citacao p { font-family: var(--display); font-size: 13pt; line-height: 1.35; position: relative; z-index: 2; }
+.citacao .hachura { position: absolute; inset: 0; z-index: 1; }
+
+/* etapas do processo */
+.etapas {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; margin-top: 7mm;
+  flex: 1; align-content: space-between; padding-bottom: 4mm;
+}
+.etapa { display: grid; grid-template-columns: 11mm 1fr; gap: 3mm; }
+.etapa .n {
+  font-family: var(--display); font-size: 16pt; font-weight: 700;
+  color: var(--cinza-borda); line-height: 1;
+}
+.etapa h3 { font-size: 10.6pt; font-weight: 600; margin-bottom: 1.2mm; }
+.etapa p { font-size: 8.8pt; color: var(--texto-suave); line-height: 1.45; }
+
+/* tabelas técnicas */
+table.ficha { width: 100%; border-collapse: collapse; margin-top: 5mm; }
+table.ficha caption {
+  caption-side: top; text-align: left; font-size: 8pt; color: var(--texto-suave);
+  padding-bottom: 2.5mm;
+}
+table.ficha th {
+  text-align: left; font-family: var(--sans); font-weight: 600; font-size: 7.6pt;
+  letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--azul-inst);
+  padding: 2.6mm 3mm;
+}
+table.ficha td { padding: 1.9mm 3mm; border-bottom: 1px solid var(--cinza-borda); font-size: 8.9pt; line-height: 1.4; vertical-align: top; }
+table.ficha tr:nth-child(even) td { background: var(--cinza-claro); }
+table.ficha td.rotulo { font-weight: 600; width: 40%; }
+table.ficha td.nota { font-size: 8.4pt; color: var(--texto-suave); }
+
+.caixa-lateral { background: var(--cinza-claro); border-left: 2.5px solid var(--azul-digital); padding: 5mm; }
+.caixa-lateral h3 { font-size: 10.6pt; font-weight: 600; margin-bottom: 2.5mm; }
+.lista-check { list-style: none; font-size: 9pt; color: var(--texto-suave); }
+.lista-check li { padding-left: 5.5mm; position: relative; margin-bottom: 1.8mm; line-height: 1.4; }
+.lista-check li::before {
+  content: ""; position: absolute; left: 0; top: 1.5mm;
+  width: 2.4mm; height: 2.4mm; background: var(--azul-digital);
+}
+
+.duas-colunas { display: grid; grid-template-columns: 1fr 58mm; gap: 8mm; align-items: start; }
+.duas-colunas.iguais { grid-template-columns: 1fr 1fr; }
+
+/* portfólio */
+.portfolio { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+.item {
+  border: 1px solid var(--cinza-borda); padding: 4mm; position: relative;
+}
+.item h3 { font-size: 10.4pt; font-weight: 600; margin-bottom: 1.5mm; }
+.item p { font-size: 8.8pt; color: var(--texto-suave); line-height: 1.42; }
+.item::before { content: ""; position: absolute; top: 0; left: 0; width: 10mm; height: 2.5px; background: var(--azul-digital); }
+
+.foto-faixa { position: relative; margin-top: 6mm; height: 56mm; overflow: hidden; }
+.foto-faixa img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-legenda {
+  position: absolute; left: 0; bottom: 0; background: var(--azul-inst); color: #fff;
+  font-size: 7.6pt; letter-spacing: .1em; text-transform: uppercase; padding: 2.5mm 5mm;
+}
+
+/* página final */
+.final { background: var(--azul-inst); color: #fff; }
+.final .miolo { padding-top: 20mm; }
+.final h2 { color: #fff; }
+.final .lista-check li { color: rgba(255,255,255,.85); }
+.final .lista-check li::before { background: #7fb2ff; }
+.convite {
+  position: relative; overflow: hidden; margin-top: auto;
+  background: var(--azul-digital); padding: 7mm 8mm;
+}
+.convite .hachura { position: absolute; inset: 0; }
+.convite-texto { position: relative; z-index: 2; }
+.convite h3 { font-size: 14pt; font-weight: 700; color: #fff; margin-bottom: 2mm; }
+.convite p { font-size: 9.6pt; color: rgba(255,255,255,.92); max-width: 140mm; }
+
+.cartao-contato {
+  margin-top: 6mm; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+  padding: 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm;
+}
+.cartao-contato .rot { font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: #7fb2ff; margin-bottom: 1.2mm; }
+.cartao-contato .val { font-size: 10.4pt; font-weight: 500; }
+.contato-logo { height: 11mm; margin-bottom: 6mm; }
+
+/* ---------------------------------------------------------- só na tela */
+.aviso-tela {
+  max-width: 210mm; margin: 8mm auto; background: #fff3bf; border-left: 4px solid #c99a06;
+  padding: 5mm 6mm; font-size: 9.5pt; color: #4a3800;
+}
+.aviso-tela b { display: block; margin-bottom: 1.5mm; font-family: var(--display); }
+@media print {
+  body { background: #fff; }
+  .pagina { margin: 0; box-shadow: none; }
+  .aviso-tela { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="aviso-tela">
+  <b>Rascunho v1 — para impressão: Chrome → Imprimir → A4 → Margens “Nenhuma” → marcar “Gráficos de segundo plano”.</b>
+  Os campos em amarelo são dados que a fundição precisa confirmar antes de mandar para a gráfica.
+  Este aviso e a tarja da capa não saem no papel se você remover o bloco indicado no código.
+</div>
+
+<!-- ======================================================== PÁGINA 1 — CAPA -->
+<section class="pagina capa">
+  <!-- TARJA DE RASCUNHO — apagar esta div quando os dados estiverem confirmados -->
+  <div class="tarja-rascunho">Rascunho v1 · dados a confirmar</div>
+
+  <div class="capa-foto">
+    <img src="../../public/fotos/pecas.jpg" alt="Linha de moldagem e forno da fundição Tecjato em Araquari/SC" />
+    <div class="veu"></div>
+  </div>
+
+  <div class="capa-topo">
+    <img class="capa-logo" src="../../public/logo/tecjato-branco.png" alt="Tecjato" />
+    <div class="capa-selo">
+      Grupo Febratec<br />
+      ISO 9001:2015<br />
+      Araquari — SC — Brasil
+    </div>
+  </div>
+
+  <div class="capa-texto">
+    <div class="sobretitulo claro">Fundição própria desde 2008</div>
+    <h1>Fundição de aço<br /><em>sob desenho</em></h1>
+    <p class="capa-lead">
+      Peças fundidas com controle metalúrgico do forno à expedição — a mesma fundição
+      que abastece as máquinas de jateamento Tecjato há mais de quinze anos.
+    </p>
+  </div>
+
+  <div class="capa-faixa">
+    <span>Ligas resistentes à abrasão</span>
+    <span>Peça sob desenho</span>
+    <span>Série e reposição</span>
+  </div>
+</section>
+
+<!-- ============================================ PÁGINA 2 — POR QUE A TECJATO -->
+<section class="pagina">
+  <div class="miolo">
+    <div class="sobretitulo">Quem funde a sua peça</div>
+    <h2 class="titulo">A fundição nasceu de uma exigência nossa — e continua sendo cobrada por ela.</h2>
+
+    <p class="linha-fina">
+      A Tecjato fabrica equipamentos de jateamento desde 1987. Em 2008 inauguramos a
+      fundição em Araquari/SC por um motivo prático: as peças que trabalham dentro de uma
+      máquina de jateamento — turbinas, palhetas, distribuidores, revestimentos — vivem sob
+      abrasão severa, e não havia fornecedor que entregasse essa regularidade no prazo que a
+      nossa linha exigia.
+    </p>
+    <p class="linha-fina">
+      Hoje essa fundição é auditada todos os dias pelo cliente mais duro que ela tem:
+      a nossa própria montagem. É essa mesma estrutura — forno, moldagem, tratamento
+      térmico e controle de qualidade — que colocamos à disposição da sua peça.
+    </p>
+
+    <div class="pilares">
+      <div class="pilar">
+        <h3>Controle metalúrgico dentro de casa</h3>
+        <p>Composição química, dureza e tratamento térmico definidos e verificados por nós,
+           corrida a corrida — não terceirizados e não estimados.</p>
+      </div>
+      <div class="pilar">
+        <h3>Especialidade em desgaste</h3>
+        <p>Nossa origem é fundir peça que sobrevive à abrasão. Se a sua aplicação é desgaste,
+           impacto ou alta temperatura, é o terreno em que trabalhamos todo dia.</p>
+      </div>
+      <div class="pilar">
+        <h3>Verticalização real</h3>
+        <p>Fundição, caldeiraria, corte e dobra, jateamento e pintura no mesmo parque fabril.
+           A peça pode sair pronta para montar, não bruta para você terminar.</p>
+      </div>
+      <div class="pilar">
+        <h3>Prazo de quem fabrica máquina</h3>
+        <p>Operação em três turnos, sete dias por semana, com expansão de 1.500 m² iniciada
+           em 2025. Prazo é compromisso de engenharia, não promessa comercial.</p>
+      </div>
+    </div>
+
+    <div class="citacao">
+      <div class="hachura"></div>
+      <p>“Da peça fundida ao equipamento montado, controlamos cada etapa.
+         Menos fornecedores, mais prazo cumprido e qualidade rastreável.”</p>
+    </div>
+
+    <div class="numeros">
+      <div class="numero">
+        <div class="v">2008</div>
+        <div class="r">Fundição própria<br />em Araquari/SC</div>
+      </div>
+      <div class="numero">
+        <div class="v"><span class="falta">00</span> t/mês</div>
+        <div class="r">Capacidade<br />de fusão</div>
+      </div>
+      <div class="numero">
+        <div class="v"><span class="falta">0–000</span> kg</div>
+        <div class="r">Faixa de peso<br />por peça</div>
+      </div>
+      <div class="numero">
+        <div class="v">ISO 9001</div>
+        <div class="r">Sistema de gestão<br />certificado — 2015</div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>Tecjato · Fundição</span><span>02</span></div>
+</section>
+
+<!-- ================================================== PÁGINA 3 — O PROCESSO -->
+<section class="pagina">
+  <div class="miolo">
+    <div class="sobretitulo">Como a peça é feita</div>
+    <h2 class="titulo">Do desenho à peça acabada, sob um só teto.</h2>
+    <p class="linha-fina">
+      Cada etapa abaixo acontece dentro da Tecjato. Isso encurta o caminho entre um problema
+      detectado e a sua correção — e é o que sustenta prazo e repetibilidade lote a lote.
+    </p>
+
+    <div class="etapas">
+      <div class="etapa">
+        <div class="n">01</div>
+        <div>
+          <h3>Engenharia e fundibilidade</h3>
+          <p>Analisamos o desenho antes de abrir ferramental: espessuras, raios, sobremetal,
+             posição de massalotes e pontos críticos de solidificação.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">02</div>
+        <div>
+          <h3>Modelo e ferramental</h3>
+          <p>Modelação em <span class="falta">madeira / resina / alumínio</span>,
+             executada <span class="falta">internamente / por parceiro</span>.
+             Prazo médio de ferramental: <span class="falta">00 dias</span>.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">03</div>
+        <div>
+          <h3>Macharia e moldagem</h3>
+          <p>Processo de moldagem <span class="falta">areia verde / no-bake / shell</span>,
+             com machos para geometrias internas e dimensão máxima de caixa de
+             <span class="falta">0.000 × 0.000 mm</span>.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">04</div>
+        <div>
+          <h3>Fusão e acerto de liga</h3>
+          <p><span class="falta">0</span> fornos de
+             <span class="falta">indução / cadinho</span> de
+             <span class="falta">000 kg</span>. A composição é conferida antes do vazamento e
+             corrigida na própria corrida.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">05</div>
+        <div>
+          <h3>Vazamento e desmoldagem</h3>
+          <p>Temperatura de vazamento controlada por corrida, com registro que acompanha o
+             lote até a expedição.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">06</div>
+        <div>
+          <h3>Corte, rebarbação e acabamento</h3>
+          <p>Remoção de canais e massalotes, rebarbação e esmerilhamento conforme o padrão
+             dimensional acordado com o cliente.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">07</div>
+        <div>
+          <h3>Tratamento térmico</h3>
+          <p>Têmpera, revenimento, normalização e alívio de tensões conforme a liga —
+             forno com capacidade útil de <span class="falta">0.000 × 0.000 mm</span>.</p>
+        </div>
+      </div>
+      <div class="etapa">
+        <div class="n">08</div>
+        <div>
+          <h3>Inspeção e liberação</h3>
+          <p>Composição química, dureza e dimensional por lote, com rastreabilidade por
+             número de corrida e relatório de inspeção junto da nota.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="citacao" style="margin-top:auto">
+      <div class="hachura"></div>
+      <p style="font-size:11.4pt">
+        <strong style="color:#7fb2ff">Vantagem de quem é fabricante de jateamento:</strong>
+        a sua peça pode sair da nossa casa já jateada no grau de limpeza especificado —
+        e, se precisar, pintada. Jateamento, abrasivo e cabine de pintura são nossos.
+      </p>
+    </div>
+  </div>
+  <div class="rodape"><span>Tecjato · Fundição</span><span>03</span></div>
+</section>
+
+<!-- ======================================== PÁGINA 4 — CAPACIDADES TÉCNICAS -->
+<section class="pagina">
+  <div class="miolo">
+    <div class="sobretitulo">Ficha de capacidades</div>
+    <h2 class="titulo">O que cabe na nossa fundição.</h2>
+
+    <div class="duas-colunas">
+      <div>
+        <table class="ficha">
+          <caption>Dados de planta — confirmar com a engenharia antes de publicar.</caption>
+          <tr><th colspan="2">Moldagem e fusão</th></tr>
+          <tr><td class="rotulo">Processo de moldagem</td><td><span class="falta">areia verde / no-bake / shell</span></td></tr>
+          <tr><td class="rotulo">Dimensão máxima de molde</td><td><span class="falta">0.000 × 0.000 × 000 mm</span></td></tr>
+          <tr><td class="rotulo">Fornos (tipo e quantidade)</td><td><span class="falta">0 × indução, 000 kg</span></td></tr>
+          <tr><td class="rotulo">Capacidade de fusão</td><td><span class="falta">000 kg/h</span> · <span class="falta">00 t/mês</span></td></tr>
+          <tr><td class="rotulo">Peso da peça (mín.–máx.)</td><td><span class="falta">0 kg</span> a <span class="falta">000 kg</span></td></tr>
+          <tr><td class="rotulo">Macharia</td><td><span class="falta">processo e peso máximo de macho</span></td></tr>
+
+          <tr><th colspan="2">Acabamento e tratamento</th></tr>
+          <tr><td class="rotulo">Tratamento térmico</td><td><span class="falta">têmpera · revenimento · normalização · alívio de tensões</span></td></tr>
+          <tr><td class="rotulo">Jateamento</td><td>Interno — equipamento e abrasivo de fabricação própria</td></tr>
+          <tr><td class="rotulo">Usinagem</td><td><span class="falta">interna / parceiro homologado — operações disponíveis</span></td></tr>
+          <tr><td class="rotulo">Pintura</td><td>Interna — cabine e estufa próprias (primer ou acabamento)</td></tr>
+
+          <tr><th colspan="2">Programação</th></tr>
+          <tr><td class="rotulo">Lote mínimo</td><td><span class="falta">00 peças / 000 kg</span></td></tr>
+          <tr><td class="rotulo">Prazo de amostra</td><td><span class="falta">00 dias após ferramental</span></td></tr>
+          <tr><td class="rotulo">Prazo de série</td><td><span class="falta">00 dias</span></td></tr>
+          <tr><td class="rotulo">Regime de operação</td><td>Três turnos, sete dias por semana</td></tr>
+        </table>
+      </div>
+
+      <div>
+        <div class="caixa-lateral">
+          <h3>Serviços no mesmo CNPJ</h3>
+          <ul class="lista-check">
+            <li>Fundição de aço e ligas especiais</li>
+            <li>Tratamento térmico</li>
+            <li>Caldeiraria, corte e dobra</li>
+            <li>Jateamento e shot peening</li>
+            <li>Pintura a pó, líquida e a seco</li>
+            <li>Montagem de conjuntos</li>
+          </ul>
+        </div>
+
+        <div class="caixa-lateral" style="margin-top:6mm; border-left-color: var(--azul-inst)">
+          <h3>Credenciais</h3>
+          <ul class="lista-check">
+            <li>ISO 9001:2015 — certificado disponível sob solicitação</li>
+            <li>Habilitação Siscomex para exportação</li>
+            <li>Fornecimento para América do Sul, Europa e Oriente Médio</li>
+            <li>Grupo Febratec</li>
+          </ul>
+        </div>
+
+        <div class="caixa-lateral" style="margin-top:6mm; background:#fff; border-left-color:#c99a06">
+          <h3>Fora da ficha?</h3>
+          <p style="font-size:9pt; color:var(--texto-suave)">
+            Peça maior, liga diferente ou volume atípico: fale com a engenharia antes de
+            descartar. Boa parte do que fazemos hoje começou como exceção.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>Tecjato · Fundição</span><span>04</span></div>
+</section>
+
+<!-- =================================================== PÁGINA 5 — LIGAS -->
+<section class="pagina">
+  <div class="miolo">
+    <div class="sobretitulo">Metalurgia</div>
+    <h2 class="titulo">Ligas que trabalhamos.</h2>
+    <p class="linha-fina">
+      Trabalhamos sob norma do cliente (ABNT, ASTM, DIN, SAE) ou sob requisito de
+      desempenho — quando o que existe é a condição de serviço, e não o material.
+      Nesse caso a nossa engenharia propõe a liga e comprova o resultado em amostra.
+    </p>
+
+    <table class="ficha">
+      <caption>Tabela em rascunho: confirmar designações, durezas e o que de fato está em produção.</caption>
+      <tr>
+        <th style="width:23%">Família</th>
+        <th style="width:19%">Designação / norma</th>
+        <th style="width:14%">Dureza típica</th>
+        <th>Onde aplicamos</th>
+      </tr>
+      <tr>
+        <td class="rotulo">Aço alto cromo</td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">00 HRC</span></td>
+        <td class="nota">Palhetas, revestimentos e peças de desgaste severo</td>
+      </tr>
+      <tr>
+        <td class="rotulo">Ferro fundido branco ao cromo</td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">00 HRC</span></td>
+        <td class="nota">Componentes de turbina e proteção de câmara</td>
+      </tr>
+      <tr>
+        <td class="rotulo">Aço manganês (Mn 12/14%)</td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">000 HB</span></td>
+        <td class="nota">Esteiras e peças sujeitas a impacto com encruamento em serviço</td>
+      </tr>
+      <tr>
+        <td class="rotulo">Aço carbono fundido</td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">000 HB</span></td>
+        <td class="nota">Estruturas, suportes e corpos de equipamento</td>
+      </tr>
+      <tr>
+        <td class="rotulo">Aço baixa liga</td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">000 HB</span></td>
+        <td class="nota">Peças que exigem tenacidade com resistência mecânica</td>
+      </tr>
+      <tr>
+        <td class="rotulo">Aço inoxidável</td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">000 HB</span></td>
+        <td class="nota">Aplicações com corrosão ou temperatura</td>
+      </tr>
+      <tr>
+        <td class="rotulo"><span class="falta">outra família</span></td>
+        <td><span class="falta">norma</span></td>
+        <td><span class="falta">—</span></td>
+        <td class="nota"><span class="falta">aplicação</span></td>
+      </tr>
+    </table>
+
+    <div class="duas-colunas iguais" style="margin-top:auto; padding-bottom:4mm">
+      <div class="caixa-lateral">
+        <h3>Como escolhemos a liga com você</h3>
+        <ul class="lista-check">
+          <li><strong>Pela norma</strong> — você manda a especificação, nós fundimos e comprovamos.</li>
+          <li><strong>Pela condição de serviço</strong> — abrasão, impacto, temperatura, corrosão: propomos a liga e a rota de tratamento térmico.</li>
+          <li><strong>Pelo histórico de falha</strong> — se a peça atual quebra ou desgasta antes da hora, partimos do modo de falha para mudar material ou geometria.</li>
+        </ul>
+      </div>
+      <div class="caixa-lateral" style="border-left-color: var(--azul-inst)">
+        <h3>Comprovação</h3>
+        <p style="font-size:9pt; color:var(--texto-suave)">
+          Cada lote pode seguir com relatório de composição química e dureza,
+          referenciado ao número da corrida.
+          <span class="falta">Definir o que vai por padrão e o que é sob pedido.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>Tecjato · Fundição</span><span>05</span></div>
+</section>
+
+<!-- ============================================== PÁGINA 6 — O QUE FUNDIMOS -->
+<section class="pagina">
+  <div class="miolo">
+    <div class="sobretitulo">Portfólio</div>
+    <h2 class="titulo">O que já sai da nossa fundição todo mês.</h2>
+    <p class="linha-fina">
+      Peças consolidadas, fundidas em série para as nossas máquinas e para a reposição de
+      equipamentos de jateamento no Brasil e no exterior — mais a peça que ainda não está
+      nesta lista: a sua.
+    </p>
+
+    <div class="portfolio">
+      <div class="item">
+        <h3>Turbinas e rotores</h3>
+        <p>Conjuntos de turbina de alto desempenho em liga resistente à abrasão, produzidos
+           para a própria linha Tecjato.</p>
+      </div>
+      <div class="item">
+        <h3>Palhetas (blades)</h3>
+        <p>Item de desgaste por excelência: o que define a vida útil e o consumo de abrasivo
+           de uma máquina turbinada.</p>
+      </div>
+      <div class="item">
+        <h3>Distribuidores e cápsulas</h3>
+        <p>Componentes que direcionam o fluxo de abrasivo dentro da turbina, com tolerância
+           dimensional crítica.</p>
+      </div>
+      <div class="item">
+        <h3>Revestimentos e chapas de desgaste</h3>
+        <p>Proteção interna de câmara de jateamento e de qualquer equipamento que conviva
+           com abrasivo em movimento.</p>
+      </div>
+      <div class="item">
+        <h3>Elementos de transporte</h3>
+        <p>Esteiras em aço manganês, taliscas e componentes de movimentação sujeitos a
+           impacto contínuo.</p>
+      </div>
+      <div class="item">
+        <h3>Peça sob desenho do cliente</h3>
+        <p>Do protótipo à série anual, em peça nova ou em engenharia reversa de item que
+           saiu de linha.</p>
+      </div>
+    </div>
+
+    <div class="foto-faixa">
+      <img src="../../public/fotos/Peças_2.avif" alt="Conjunto de peças de aço fundidas pela Tecjato" />
+      <div class="foto-legenda">Peças fundidas Tecjato · Araquari/SC</div>
+    </div>
+
+    <div class="caixa-lateral" style="margin-top:6mm">
+      <h3>Reposição de equipamento de terceiros</h3>
+      <p style="font-size:9pt; color:var(--texto-suave)">
+        Fundimos peças de desgaste para máquinas de outras marcas a partir da peça usada ou
+        do desenho. Se a sua linha parou esperando um componente importado, é exatamente
+        esse o problema que a nossa fundição foi criada para resolver.
+      </p>
+    </div>
+  </div>
+  <div class="rodape"><span>Tecjato · Fundição</span><span>06</span></div>
+</section>
+
+<!-- ================================= PÁGINA 7 — QUALIDADE E NOVAS TECNOLOGIAS -->
+<section class="pagina">
+  <div class="miolo">
+    <div class="sobretitulo">Qualidade e tecnologia</div>
+    <h2 class="titulo">Peça boa é peça que se repete.</h2>
+
+    <div class="duas-colunas">
+      <div>
+        <p class="linha-fina" style="max-width:none">
+          O sistema de gestão da Tecjato é certificado ISO 9001:2015 e cobre a fundição junto
+          com o resto da fábrica. Na prática, isso significa processo escrito, corrida
+          identificada e peça rastreável — do recebimento da sucata à expedição.
+        </p>
+
+        <div class="caixa-lateral" style="margin-top:6mm">
+          <h3>Controles que aplicamos</h3>
+          <ul class="lista-check">
+            <li>Composição química por <span class="falta">espectrometria / laboratório parceiro</span></li>
+            <li>Controle de temperatura de fusão e vazamento</li>
+            <li>Dureza e inspeção dimensional por lote</li>
+            <li>Ensaios mecânicos <span class="falta">tração / impacto — interno ou externo</span></li>
+            <li>Ensaios não destrutivos <span class="falta">líquido penetrante / ultrassom / raio X</span></li>
+            <li>Inspeção visual de 100% das peças antes da expedição <span class="falta">confirmar</span></li>
+          </ul>
+        </div>
+
+        <div class="caixa-lateral" style="margin-top:6mm; border-left-color: var(--azul-inst)">
+          <h3>Rastreabilidade</h3>
+          <p style="font-size:9pt; color:var(--texto-suave)">
+            Identificação por número de corrida, com histórico de composição, tratamento
+            térmico e inspeção arquivado por
+            <span class="falta">00 anos</span>. Certificado de qualidade emitido
+            <span class="falta">por lote / sob pedido</span>.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="caixa-lateral" style="background: var(--azul-inst); color:#fff; border-left-color: var(--azul-digital)">
+          <h3 style="color:#fff">Tecnologia em implantação</h3>
+          <ul class="lista-check" style="color:rgba(255,255,255,.85)">
+            <li style="color:rgba(255,255,255,.85)">Simulação de enchimento e solidificação, para acertar massalote e alimentação antes de abrir ferramental</li>
+            <li style="color:rgba(255,255,255,.85)">Impressão 3D de modelos e machos, para amostra rápida sem ferramental definitivo</li>
+            <li style="color:rgba(255,255,255,.85)">Digitalização 3D e engenharia reversa de peça sem desenho</li>
+            <li style="color:rgba(255,255,255,.85)">Controle digital de processo e apontamento por corrida</li>
+          </ul>
+          <p style="font-size:8pt; color:#ffd43b; margin-top:3mm">
+            Marcar o que já está em operação — e apagar o que ainda não está.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foto-faixa" style="margin-top:auto">
+      <img src="../../public/fotos/tecjato_3.jpg" alt="Parque fabril da Tecjato em Araquari/SC" />
+      <div class="foto-legenda">Parque fabril Tecjato · Araquari/SC</div>
+    </div>
+  </div>
+  <div class="rodape"><span>Tecjato · Fundição</span><span>07</span></div>
+</section>
+
+<!-- ================================================== PÁGINA 8 — PRÓXIMO PASSO -->
+<section class="pagina final">
+  <div class="miolo">
+    <div class="sobretitulo claro">Próximo passo</div>
+    <h2 class="titulo claro">Mande a peça. A engenharia responde.</h2>
+
+    <div class="duas-colunas iguais" style="gap:10mm; margin-top:4mm">
+      <div>
+        <div class="rot" style="font-size:7.4pt; letter-spacing:.14em; text-transform:uppercase; color:#7fb2ff; margin-bottom:2.5mm">O que enviar</div>
+        <ul class="lista-check">
+          <li>Desenho 2D ou modelo 3D (STEP, DWG ou PDF) — ou a peça física, se não houver desenho</li>
+          <li>Material especificado, norma aplicável ou a condição de serviço da peça</li>
+          <li>Peso aproximado e quantidade por lote e por ano</li>
+          <li>Tratamento térmico, usinagem e acabamento exigidos</li>
+          <li>Prazo desejado para amostra e para série</li>
+        </ul>
+      </div>
+      <div>
+        <div class="rot" style="font-size:7.4pt; letter-spacing:.14em; text-transform:uppercase; color:#7fb2ff; margin-bottom:2.5mm">O que você recebe</div>
+        <ul class="lista-check">
+          <li>Análise de fundibilidade, com sugestões de ajuste quando o desenho encarece a peça sem necessidade</li>
+          <li>Proposta separando ferramental e peça</li>
+          <li>Prazo de amostra e de série</li>
+          <li>Resposta em <span class="falta">00 dias úteis</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="convite">
+      <div class="hachura"></div>
+      <div class="convite-texto">
+        <h3>Venha ver a fundição.</h3>
+        <p>
+          Fundido se compra na confiança, e confiança se constrói no chão de fábrica.
+          Receber cliente em Araquari faz parte do nosso processo comercial:
+          marque a visita e acompanhe a sua peça sendo vazada.
+        </p>
+      </div>
+    </div>
+
+    <div class="cartao-contato">
+      <div>
+        <img class="contato-logo" src="../../public/logo/tecjato-branco.png" alt="Tecjato" />
+        <div class="rot">Comercial</div>
+        <div class="val">vendas@tecjato.com.br</div>
+        <div class="val">(47) 2101-0250</div>
+        <div class="val">tecjato.com.br</div>
+      </div>
+      <div>
+        <div class="rot">Fábrica e fundição</div>
+        <div class="val" style="font-size:9.6pt; line-height:1.5">
+          Estr. Geral Porto Grande, 111<br />
+          Porto Grande — Araquari/SC<br />
+          89245-000 — Brasil
+        </div>
+        <div class="rot" style="margin-top:4mm">Contato direto</div>
+        <div class="val"><span class="falta">nome · cargo · celular</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rodape claro">
+    <span>Tecjato — Grupo Febratec · Fundição · rev. <span class="falta">00</span> / <span class="falta">mês/ano</span></span>
+    <span>08</span>
+  </div>
+</section>
+
+</body>
+</html>
