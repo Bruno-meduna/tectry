@@ -67,6 +67,7 @@ export default function RootLayout({
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": new URL("/#organizacao", siteUrl).href,
     name: "Tecjato",
     url: siteUrl,
     logo: `${siteUrl}/logo/tecjato.png`,

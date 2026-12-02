@@ -673,6 +673,7 @@ export const nav: NavItem[] = [
   { label: "Início", href: "/" },
   { label: "Quem somos", href: "/quem-somos" },
   { label: "Produtos", href: "/produtos", hasDropdown: true },
+  { label: "Blog", href: "/blog" },
   { label: "Contato", href: "/contato" },
 ];
 

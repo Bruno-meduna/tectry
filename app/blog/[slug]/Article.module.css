@@ -1,0 +1,89 @@
+.prose {
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.prose h2,
+.prose h3 {
+  color: var(--color-azul-inst);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.prose h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  scroll-margin-top: 6rem;
+}
+
+.prose h3 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.2rem;
+}
+
+.prose p {
+  margin: 0 0 1rem;
+}
+
+.prose ul {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.45rem;
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: 0.25rem;
+}
+
+.prose strong {
+  color: #172639;
+}
+
+.prose :global(.tec-article-highlight),
+.prose blockquote {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--color-azul-digital);
+  border-radius: 0.5rem;
+  background: #eef5ff;
+}
+
+.prose :global(.tec-article-highlight) > p:first-of-type {
+  margin-top: 0.375rem;
+}
+
+.prose :global(.tec-article-highlight) > :last-child,
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose :global(.tec-table-wrapper) {
+  overflow-x: auto;
+  margin-block: 1.2rem;
+  border: 1px solid var(--color-cinza-borda);
+  border-radius: 0.75rem;
+}
+
+.prose table {
+  width: 100%;
+  min-width: 30rem;
+  font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.8rem 0.95rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose th {
+  color: white;
+  background: var(--color-azul-inst);
+}
+
+.prose tbody tr:nth-child(even) {
+  background: var(--color-cinza-claro);
+}

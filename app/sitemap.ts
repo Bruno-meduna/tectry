@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       c.items.map((it) => `/produtos/${c.id}/${it.slug}`)
     ),
     "/contato",
+    "/blog",
   ];
   return routes.map((path) => ({
     url: `${base}${path}`,
