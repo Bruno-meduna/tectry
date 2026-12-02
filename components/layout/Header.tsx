@@ -17,7 +17,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-cinza-borda bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center" aria-label="Tecjato — início">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Tecjato — início" onClick={() => setMobileOpen(false)}>
           <Image
             src="/logo/tecjato.png"
             alt="Tecjato"
@@ -144,8 +144,9 @@ export default function Header() {
         <button
           type="button"
           className="inline-flex h-10 w-10 items-center justify-center rounded-md text-azul-inst lg:hidden"
-          aria-label="Abrir menu"
+          aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((v) => !v)}
         >
           <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -159,73 +160,62 @@ export default function Header() {
       </div>
 
       {/* Menu mobile */}
-      {mobileOpen && (
-        <div className="border-t border-cinza-borda bg-white lg:hidden">
-          <nav className="mx-auto max-w-7xl px-4 py-4" aria-label="Mobile">
-            <ul className="space-y-1">
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-md px-3 py-2.5 font-medium text-azul-inst hover:bg-cinza-claro"
-                  >
-                    {item.label}
-                  </Link>
-                  {item.hasDropdown && (
-                    <ul className="ml-3 space-y-1 border-l border-cinza-borda pl-3">
-                      {productCategories.map((cat) => (
-                        <li key={cat.id} className="pt-1">
-                          <Link
-                            href={`/produtos/${cat.id}`}
-                            onClick={() => setMobileOpen(false)}
-                            className="block rounded-md px-3 py-1.5 text-sm font-semibold text-azul-inst hover:bg-cinza-claro"
-                          >
-                            {cat.label}
-                          </Link>
-                          <ul className="ml-2 border-l border-cinza-borda pl-2">
-                            {cat.items.map((it) => (
-                              <li key={it.slug}>
-                                <Link
-                                  href={`/produtos/${cat.id}/${it.slug}`}
-                                  onClick={() => setMobileOpen(false)}
-                                  className="block rounded-md px-3 py-1 text-[13px] text-slate-500 hover:bg-cinza-claro"
-                                >
-                                  {it.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 space-y-3 border-t border-cinza-borda pt-4">
-              <a href={`tel:${company.phoneHref}`} className="block text-sm font-semibold text-azul-inst">
-                {company.phoneDisplay}
-              </a>
-              <a href={`mailto:${company.email}`} className="block text-sm text-slate-500">
-                {company.email}
-              </a>
-              <a
-                href="https://febratec.auvo.com.br/Login#signin"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-md border border-cinza-borda px-4 py-2.5 text-center text-sm font-semibold text-azul-inst transition hover:border-azul-digital hover:text-azul-digital"
-              >
-                Acesso do cliente
-              </a>
-              <QuoteButton variant="primary" fullWidth>
-                Solicitar cotação
-              </QuoteButton>
-            </div>
-          </nav>
-        </div>
-      )}
+      <div
+        id="mobile-navigation"
+        hidden={!mobileOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100vh-73px)] overflow-y-auto overscroll-y-contain border-t border-cinza-borda bg-white shadow-lg supports-[height:100dvh]:max-h-[calc(100dvh-73px)] lg:hidden"
+      >
+        <nav className="mx-auto max-w-7xl px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]" aria-label="Menu móvel">
+          <ul className="space-y-1">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block rounded-md px-3 py-2.5 font-medium text-azul-inst hover:bg-cinza-claro"
+                >
+                  {item.label}
+                </Link>
+                {item.hasDropdown && (
+                  <ul className="ml-3 space-y-1 border-l border-cinza-borda pl-3">
+                    {productCategories.map((cat) => (
+                      <li key={cat.id} className="pt-1">
+                        <Link
+                          href={`/produtos/${cat.id}`}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-azul-inst hover:bg-cinza-claro"
+                        >
+                          {cat.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 space-y-3 border-t border-cinza-borda pt-4">
+            <a href={`tel:${company.phoneHref}`} className="block text-sm font-semibold text-azul-inst">
+              {company.phoneDisplay}
+            </a>
+            <a href={`mailto:${company.email}`} className="block text-sm text-slate-500">
+              {company.email}
+            </a>
+            <a
+              href="https://febratec.auvo.com.br/Login#signin"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-md border border-cinza-borda px-4 py-2.5 text-center text-sm font-semibold text-azul-inst transition hover:border-azul-digital hover:text-azul-digital"
+            >
+              Acesso do cliente
+            </a>
+            <QuoteButton variant="primary" fullWidth>
+              Solicitar cotação
+            </QuoteButton>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }
