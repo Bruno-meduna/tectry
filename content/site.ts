@@ -758,7 +758,7 @@ export const home = {
   productsGrid: {
     title: "O que a Tecjato fabrica",
     subtitle:
-      "Cinco categorias que se sustentam: os equipamentos de jateamento e de pintura, o abrasivo que os alimenta, as peças de reposição e a assistência que os mantêm em operação.",
+      "Equipamentos, abrasivos, peças e assistência para linhas de jateamento e pintura.",
   },
   why: {
     title: "Por que Tecjato",

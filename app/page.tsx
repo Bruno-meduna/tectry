@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { home, productCategories } from "@/content/site";
+import { home, productCategories, type ProductCategoryId } from "@/content/site";
 import PhotoMontage from "@/components/ui/PhotoMontage";
 import QuoteButton from "@/components/quote/QuoteButton";
-import ProductCard from "@/components/produtos/ProductCard";
+import ProductShowcase from "@/components/produtos/ProductShowcase";
 import ClientLogos from "@/components/sections/ClientLogos";
 import HeroRotator from "@/components/ui/HeroRotator";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import CtaBanner from "@/components/sections/CtaBanner";
+
+const showcaseOrder = [
+  "equipamentos",
+  "reposicao",
+  "abrasivos",
+  "pintura",
+  "assistencia",
+] satisfies ProductCategoryId[];
 
 export default function HomePage() {
   return (
@@ -41,29 +49,13 @@ export default function HomePage() {
         <ClientLogos />
       </section>
 
-      {/* GRID DE PRODUTOS ------------------------------------------------------ */}
-      <section className="bg-cinza-claro py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold text-azul-inst sm:text-4xl">
-              {home.productsGrid.title}
-            </h2>
-            <p className="mt-3 text-lg text-slate-600">
-              {home.productsGrid.subtitle}
-            </p>
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-6">
-            {productCategories.map((category) => (
-              <div
-                key={category.id}
-                className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
-              >
-                <ProductCard category={category} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProductShowcase
+        title={home.productsGrid.title}
+        subtitle={home.productsGrid.subtitle}
+        categories={productCategories
+          .map(({ id, label, tagline }) => ({ id, label, tagline }))
+          .sort((a, b) => showcaseOrder.indexOf(a.id) - showcaseOrder.indexOf(b.id))}
+      />
 
       {/* QUEM SOMOS ------------------------------------------------------------ */}
       <section className="bg-white py-16 lg:py-20">

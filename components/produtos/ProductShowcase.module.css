@@ -1,0 +1,106 @@
+.inner {
+  --inset: clamp(1rem, 3.4vw, 2.5rem);
+  --gap: clamp(0.875rem, 1.7vw, 1.5rem);
+  margin-inline: auto;
+  max-width: 80rem;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% - 1.75rem);
+  gap: var(--gap);
+  margin-top: clamp(1.25rem, 2.7vw, 2rem);
+  padding: 0.375rem var(--inset) 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  min-width: 0;
+  scroll-snap-align: start;
+  --card-color: #d2e5fa;
+  --photo-position: center;
+}
+
+.item[data-category="pintura"] {
+  --card-color: #ffdab8;
+}
+
+.item[data-category="abrasivos"] {
+  --card-color: #bcd7f3;
+}
+
+.item[data-category="reposicao"] {
+  --card-color: #ffe8d1;
+}
+
+.item[data-category="assistencia"] {
+  --card-color: #dceafa;
+  --photo-position: 58% center;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 10.75rem minmax(0, 1fr);
+  min-height: clamp(25rem, 38vw, 31rem);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--card-color);
+  color: #13283c;
+  box-shadow: 0 3px 9px rgb(16 40 62 / 8%);
+}
+
+.card:focus-visible {
+  border-radius: 1.5rem;
+  outline-offset: 2px;
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+}
+
+.media img {
+  object-fit: cover;
+  object-position: var(--photo-position);
+  transition: transform 300ms ease;
+}
+
+.item[data-category="pintura"] .media {
+  margin: 0 0.75rem 0.75rem;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse farthest-side, #000 80%, transparent 110%);
+}
+
+.item[data-category="pintura"] img {
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .track {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .track {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover .media img {
+    transform: scale(1.035);
+  }
+}
