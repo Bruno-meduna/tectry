@@ -409,18 +409,21 @@ export const productCategories: ProductCategory[] = [
         subItems: [
           {
             slug: "cabine-pintura-filtragem-seco",
+            image: "/fotos/pintura/cabine-pintura-filtragem-seco.webp",
             name: "Cabine de pintura — filtragem a seco",
             description:
               "Retenção do overspray por filtros, sem uso de água, para linhas de pintura a pó ou líquida.",
           },
           {
             slug: "cabine-pintura-filtragem-liquida",
+            image: "/fotos/pintura/cabine-pintura-filtragem-liquida.webp",
             name: "Cabine de pintura — filtragem líquida",
             description:
               "Retenção do overspray por cortina de água, indicada para processos de maior volume de tinta líquida.",
           },
           {
             slug: "cabine-pintura-a-po",
+            image: "/fotos/pintura/cabine-pintura-a-po.webp",
             name: "Cabine de pintura a pó",
             description:
               "Aplicação eletrostática de tinta em pó, com sistema de recuperação de material e acabamento uniforme.",
@@ -445,6 +448,7 @@ export const productCategories: ProductCategory[] = [
           },
           {
             slug: "estufa-pintura-passagem",
+            image: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
             name: "Estufa de pintura de passagem",
             description:
               "Túnel contínuo integrado à linha, para cura em fluxo constante e maior produtividade.",
