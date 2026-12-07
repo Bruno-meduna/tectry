@@ -170,6 +170,21 @@ export const productCategories: ProductCategory[] = [
             image: "/fotos/mesarotativa.jpg",
           },
           {
+            slug: "mesa-roletada",
+            name: "Máquina de mesa roletada",
+            description:
+              "Jateamento turbinado em fluxo contínuo, com transporte por rolos para chapas, perfis e outras peças metálicas.",
+            detail: [
+              "Na máquina de mesa roletada, os rolos conduzem a peça pela câmara de jateamento, onde as turbinas projetam o abrasivo sobre a superfície. A mesa de entrada e a de saída facilitam o transporte das peças ao longo da linha.",
+              "A máquina é indicada para remoção de carepa, ferrugem e impurezas e para preparar a superfície antes da pintura.",
+              "Aplicações comuns:",
+              "• Chapas metálicas",
+              "• Perfis e vigas",
+              "• Componentes com geometria compatível com o transporte por rolos",
+            ],
+            image: "/fotos/jateamento/mesa-roletada.webp",
+          },
+          {
             slug: "shot-peening",
             name: "Shot peening",
             description:
@@ -306,7 +321,7 @@ export const productCategories: ProductCategory[] = [
         name: "Jateamento por ar comprimido",
         description:
           "Cabines e sistemas a ar comprimido para peças complexas, áreas internas e acabamento controlado.",
-        image: "/fotos/arcomprimido_1.jpg",
+        image: "/fotos/jateamento/cabine-de-jato.webp",
         intro:
           "Linha de jateamento por ar comprimido Tecjato, para peças que pedem acesso a áreas internas, geometria complexa ou controle fino do acabamento. O operador conduz o jato, e o equipamento é dimensionado conforme a peça e o volume de produção.",
         subItems: [
@@ -324,6 +339,7 @@ export const productCategories: ProductCategory[] = [
               "• Iluminação e exaustão dimensionadas para o trabalho interno",
               "• Dimensões definidas conforme a peça e o volume de produção",
             ],
+            image: "/fotos/jateamento/cabine-de-jato.webp",
           },
           {
             slug: "tanque-de-jato",
@@ -423,7 +439,7 @@ export const productCategories: ProductCategory[] = [
           },
           {
             slug: "cabine-pintura-a-po",
-            image: "/fotos/pintura/cabine-pintura-a-po.webp",
+            image: "/fotos/pintura/cabine-de-pintura-a-po.webp",
             name: "Cabine de pintura a pó",
             description:
               "Aplicação eletrostática de tinta em pó, com sistema de recuperação de material e acabamento uniforme.",
