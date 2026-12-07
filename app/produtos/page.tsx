@@ -34,14 +34,18 @@ export default function ProdutosPage() {
                 <div
                   className={`relative aspect-[16/9] w-full overflow-hidden ${
                     i % 2 === 0 ? "clip-diagonal-b" : "clip-diagonal-t"
-                  }`}
+                  } ${category.id === "pintura" ? "bg-[#fcfbfc]" : ""}`}
                 >
                   <Image
                     src={category.image}
                     alt={category.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className={
+                      category.id === "pintura"
+                        ? "object-contain px-4 pb-4 pt-[max(1rem,2vw)]"
+                        : "object-cover transition duration-500 group-hover:scale-105"
+                    }
                   />
                 </div>
               ) : (
