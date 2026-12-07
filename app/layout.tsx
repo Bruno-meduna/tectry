@@ -83,7 +83,6 @@ export default function RootLayout({
       addressCountry: "BR",
     },
     sameAs: [
-      company.social.facebook,
       company.social.linkedin,
       company.social.instagram,
     ],

@@ -107,8 +107,7 @@ export const company = {
     mapsQuery: "Tecjato Estr. Geral Porto Grande 111 Araquari SC 89245-000",
   },
   social: {
-    facebook: "https://www.facebook.com/tecjatofebratec",
-    linkedin: "https://www.linkedin.com/company/febratec",
+    linkedin: "https://www.linkedin.com/company/tecjato/posts/",
     instagram: "https://www.instagram.com/tecjatofebratec",
   },
 } as const;

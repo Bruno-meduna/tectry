@@ -2,9 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { company, footer, nav, productCategories } from "@/content/site";
 
-function SocialIcon({ kind }: { kind: "facebook" | "linkedin" | "instagram" }) {
+function SocialIcon({ kind }: { kind: "linkedin" | "instagram" }) {
   const paths: Record<string, React.ReactNode> = {
-    facebook: <path d="M13.5 9H16V6h-2.5C11.6 6 10 7.6 10 9.5V11H8v3h2v7h3v-7h2.2l.4-3H13V9.6c0-.4.2-.6.5-.6z" />,
     linkedin: (
       <path d="M6.94 7.5a1.94 1.94 0 1 1 0-3.88 1.94 1.94 0 0 1 0 3.88zM5.25 9h3.4v11h-3.4V9zM10.5 9h3.25v1.5h.05c.45-.85 1.56-1.75 3.2-1.75 3.42 0 4 2.25 4 5.18V20h-3.4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V20h-3.4V9z" />
     ),
@@ -39,9 +38,6 @@ export default function Footer() {
             />
             <p className="mt-4 max-w-xs text-sm text-blue-100/80">{footer.tagline}</p>
             <div className="mt-5 flex gap-3">
-              <a href={company.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition hover:bg-azul-digital">
-                <SocialIcon kind="facebook" />
-              </a>
               <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition hover:bg-azul-digital">
                 <SocialIcon kind="linkedin" />
               </a>
