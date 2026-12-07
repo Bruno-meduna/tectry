@@ -599,8 +599,8 @@ export const productCategories: ProductCategory[] = [
     tagline: "Manutenção, start-up e treinamento in loco.",
     description:
       "Assistência técnica especializada para manter o seu processo em operação: manutenção preventiva e corretiva, start-up de máquinas e treinamento da sua equipe in loco. Também somos distribuidora oficial Electronics Inc. (EUA) em shot peening para a América do Sul.",
-    imageAlt: "Equipe de assistência técnica Tecjato em campo",
-    image: "/fotos/assistencia-tecnica.jpg",
+    imageAlt: "Técnico da Tecjato usando um tablet ao lado de uma máquina",
+    image: "/fotos/assistencia-tecnica.webp",
     items: [
       {
         slug: "manutencao",

@@ -14,7 +14,7 @@ const showcaseImages: Record<ProductCategoryId, string> = {
   pintura: "/fotos/pintura/cabine-de-pintura-a-po.webp",
   abrasivos: "/fotos/tecshot.jpg",
   reposicao: "/fotos/reposicao/pecas-reposicao.webp",
-  assistencia: "/fotos/assistencia-tecnica.jpg",
+  assistencia: "/fotos/assistencia-tecnica.webp",
 };
 
 export default function ProductShowcase({
