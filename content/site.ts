@@ -411,7 +411,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Equipamentos de pintura industrial dimensionados para o seu produto e o seu volume: cabines com o sistema de filtragem mais adequado ao processo e estufas para a cura. Fazemos também a linha completa, integrando jateamento e pintura no mesmo processo.",
     imageAlt: "Equipamento de pintura industrial Tecjato",
-    image: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
+    image: "/fotos/pintura/cabine-de-pintura-a-po.webp",
     heroImage: "/fotos/Pintura_1.avif",
     items: [
       {
@@ -448,16 +448,16 @@ export const productCategories: ProductCategory[] = [
       },
       {
         slug: "estufa-pintura",
-        name: "Estufa de pintura",
+        name: "Estufa de secagem",
         description:
           "Estufas para cura e secagem da pintura, nas versões estacionária ou de passagem.",
         image: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
         intro:
-          "Estufas de pintura Tecjato, dimensionadas conforme o volume de produção e o fluxo da linha.",
+          "Estufas de secagem Tecjato, dimensionadas conforme o volume de produção e o fluxo da linha.",
         subItems: [
           {
             slug: "estufa-pintura-estacionaria",
-            name: "Estufa de pintura estacionária",
+            name: "Estufa de secagem estacionária",
             description:
               "Câmara única para cura em lote, indicada para produções menores ou peças de maior porte.",
             image: "/fotos/estufa-pintura-estacionaria.jpg",
@@ -465,7 +465,7 @@ export const productCategories: ProductCategory[] = [
           {
             slug: "estufa-pintura-passagem",
             image: "/fotos/pintura/estufa-de-passagem-com-transportador-aereo.webp",
-            name: "Estufa de pintura de passagem",
+            name: "Estufa de secagem de passagem",
             description:
               "Túnel contínuo integrado à linha, para cura em fluxo constante e maior produtividade.",
           },
