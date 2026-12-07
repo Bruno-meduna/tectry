@@ -410,8 +410,8 @@ export const productCategories: ProductCategory[] = [
     tagline: "Cabines de pintura e estufas de cura para a linha de pintura.",
     description:
       "Equipamentos de pintura industrial dimensionados para o seu produto e o seu volume: cabines com o sistema de filtragem mais adequado ao processo e estufas para a cura. Fazemos também a linha completa, integrando jateamento e pintura no mesmo processo.",
-    imageAlt: "Cabine de pintura Tecjato em operação",
-    image: "/fotos/cabine-pintura.jpg",
+    imageAlt: "Equipamento de pintura industrial Tecjato",
+    image: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
     heroImage: "/fotos/Pintura_1.avif",
     items: [
       {

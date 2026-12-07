@@ -11,7 +11,7 @@ type ShowcaseCategory = Pick<ProductCategory, "id" | "label" | "tagline">;
 
 const showcaseImages: Record<ProductCategoryId, string> = {
   equipamentos: "/fotos/maquinadejato_2.jpg",
-  pintura: "/fotos/estufa-pintura.jpg",
+  pintura: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
   abrasivos: "/fotos/vitrine-abrasivos.webp",
   reposicao: "/fotos/reposicao/pecas-reposicao.webp",
   assistencia: "/fotos/assistencia-tecnica.jpg",
