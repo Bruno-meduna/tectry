@@ -403,7 +403,7 @@ export const productCategories: ProductCategory[] = [
         name: "Cabine de pintura",
         description:
           "Cabines de pintura com o sistema de filtragem mais adequado ao seu processo: a seco, líquida ou eletrostática a pó.",
-        image: "/fotos/cabine-pintura-seco.jpg",
+        image: "/fotos/pintura/cabine-pintura-filtragem-seco.webp",
         intro:
           "Cabines de pintura Tecjato, dimensionadas conforme a peça, o volume de produção e a tecnologia de pintura escolhida.",
         subItems: [
@@ -435,7 +435,7 @@ export const productCategories: ProductCategory[] = [
         name: "Estufa de pintura",
         description:
           "Estufas para cura e secagem da pintura, nas versões estacionária ou de passagem.",
-        image: "/fotos/estufa-pintura.jpg",
+        image: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
         intro:
           "Estufas de pintura Tecjato, dimensionadas conforme o volume de produção e o fluxo da linha.",
         subItems: [
@@ -448,7 +448,7 @@ export const productCategories: ProductCategory[] = [
           },
           {
             slug: "estufa-pintura-passagem",
-            image: "/fotos/pintura/estufa-eletrica-de-passagem.webp",
+            image: "/fotos/pintura/estufa-de-passagem-com-transportador-aereo.webp",
             name: "Estufa de pintura de passagem",
             description:
               "Túnel contínuo integrado à linha, para cura em fluxo constante e maior produtividade.",
@@ -558,17 +558,19 @@ export const productCategories: ProductCategory[] = [
     tagline: "Componentes originais em estoque para minimizar parada de linha.",
     description:
       "Peças de reposição para equipamentos de jateamento, com estoque mantido em fábrica e a engenharia que projetou o equipamento por trás. Atendemos tanto a linha turbinada quanto a linha de ar comprimido.",
-    imageAlt: "Peças de reposição em estoque na Tecjato",
-    image: "/fotos/pecas.jpg",
+    imageAlt: "Peças de reposição para equipamentos de jateamento Tecjato",
+    image: "/fotos/reposicao/pecas-reposicao.webp",
     items: [
       {
         slug: "linha-turbinada",
+        image: "/fotos/reposicao/linha-turbinada.webp",
         name: "Linha turbinada",
         description:
           "Palhetas, rotores, blades, distribuidores e demais componentes de desgaste para máquinas de turbina.",
       },
       {
         slug: "linha-ar-comprimido",
+        image: "/fotos/reposicao/linha-ar-comprimido.webp",
         name: "Linha ar comprimido",
         description:
           "Bicos, mangueiras, válvulas e componentes para sistemas de jateamento a ar comprimido.",
