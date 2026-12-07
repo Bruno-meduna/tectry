@@ -502,7 +502,7 @@ export const productCategories: ProductCategory[] = [
     description:
       "Linha completa de abrasivos para jateamento — da granalha de aço alto carbono de produção própria aos abrasivos especiais em inox, vidro e óxido de alumínio. Controle metalúrgico e granulométrico para um resultado consistente lote após lote.",
     imageAlt: "Granalha de aço produzida pela Tecjato",
-    image: "/fotos/abrasivos-granalha.jpeg",
+    image: "/fotos/tecshot.jpg",
     items: [
       {
         slug: "granalha-aco-alto-carbono",

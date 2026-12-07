@@ -12,7 +12,7 @@ type ShowcaseCategory = Pick<ProductCategory, "id" | "label" | "tagline">;
 const showcaseImages: Record<ProductCategoryId, string> = {
   equipamentos: "/fotos/maquinadejato_2.jpg",
   pintura: "/fotos/pintura/cabine-de-pintura-a-po.webp",
-  abrasivos: "/fotos/vitrine-abrasivos.webp",
+  abrasivos: "/fotos/tecshot.jpg",
   reposicao: "/fotos/reposicao/pecas-reposicao.webp",
   assistencia: "/fotos/assistencia-tecnica.jpg",
 };
@@ -79,7 +79,7 @@ export default function ProductShowcase({
 
         <ul id="product-showcase-track" ref={trackRef} className={styles.track} role="list">
           {categories.map((category) => {
-            const usesPreparedImage = category.id === "abrasivos" || category.id === "reposicao";
+            const usesPreparedImage = category.id === "reposicao";
             return (
               <li key={category.id} className={styles.item} data-category={category.id}>
                 <Link href={`/produtos/${category.id}`} className={styles.card}>
