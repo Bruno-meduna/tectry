@@ -9,7 +9,7 @@ import QuoteButton from "@/components/quote/QuoteButton";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 
 export default function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [prodOpen, setProdOpen] = useState(false);
 
