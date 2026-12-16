@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogPostHref, blogPosts } from "@/content/blog";
 import { productCategories } from "@/content/site";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.tecjato.com.br";
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     "/contato",
     "/blog",
+    ...blogPosts.filter((post) => post.indexable).map((post) => blogPostHref(post.slug)),
   ];
   return routes.map((path) => ({
     url: `${base}${path}`,

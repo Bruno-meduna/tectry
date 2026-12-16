@@ -40,7 +40,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-09-08",
     originalUrl: "https://tecjato.blogspot.com/2026/09/como-escolher-maquina-jateamento-industrial.html",
-    indexable: false,
+    indexable: true,
     relatedProduct: {
       label: "Ver equipamentos de jateamento",
       href: "/produtos/equipamentos",
