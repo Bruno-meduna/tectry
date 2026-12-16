@@ -839,7 +839,12 @@ export const aboutPage = {
     {
       year: "1987",
       title: "O começo",
-      text: "João e Guilherme Meduna fundam a Tecjato em São Paulo, na edícula de uma casa. Desde o primeiro dia, o propósito é claro: jateamento e preparação de superfícies para a indústria.",
+      text: "Com mais de 20 anos de experiência em jateamento e passagem por multinacionais do setor, o engenheiro João Ricardo Meduna, fundador, ao lado de Guilherme Meduna, cofundador, inicia em São Paulo a trajetória da empresa que viria a se tornar a Tecjato. Originalmente denominada Febratec, a empresa nasce na edícula de uma casa, com um propósito claro: oferecer soluções em jateamento e preparação de superfícies para a indústria.",
+    },
+    {
+      year: "1999",
+      title: "Fabricação própria em Diadema",
+      text: "Após três mudanças de endereço, a Febratec se estabelece em Diadema (SP) e inicia a fabricação própria de máquinas e equipamentos de jateamento, marcando uma nova fase de expansão industrial e crescimento da empresa.",
     },
     {
       year: "2006",
@@ -859,7 +864,7 @@ export const aboutPage = {
     {
       year: "2015",
       title: "Perda e continuidade",
-      text: "A Tecjato perde João Meduna, co-fundador e engenheiro que ergueu a empresa do zero. Guilherme Meduna, que construiu a Tecjato ao lado do pai desde o primeiro dia, segue em frente e conduz a equipe pelo período mais difícil da história da empresa.",
+      text: "A Tecjato perde João Ricardo Meduna, fundador e engenheiro que ergueu a empresa do zero. Guilherme Meduna, que construiu a Tecjato ao lado do pai desde o primeiro dia, segue em frente e conduz a equipe pelo período mais difícil da história da empresa.",
     },
     {
       year: "2018",

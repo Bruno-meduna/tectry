@@ -9,7 +9,7 @@ import Timeline from "@/components/quem-somos/Timeline";
 export const metadata: Metadata = {
   title: "Quem somos — a história da Tecjato",
   description:
-    "Fundada em 1987 em Araquari/SC, a Tecjato verticalizou a preparação de superfícies: máquinas, fundição própria, abrasivo próprio e shot peening. Conheça nossa história.",
+    "Fundada em 1987 em São Paulo, a Tecjato verticalizou a preparação de superfícies: máquinas, fundição própria, abrasivo próprio e shot peening. Conheça nossa história.",
   alternates: { canonical: "/quem-somos" },
 };
 
